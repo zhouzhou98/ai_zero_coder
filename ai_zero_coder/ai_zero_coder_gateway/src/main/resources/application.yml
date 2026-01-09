@@ -1,0 +1,68 @@
+server:
+  port: 8011
+
+spring:
+  application:
+    name: ai_zero_coder_gateway
+  data:
+    redis:
+      host: xx
+      port: 6379
+      password: xx
+      database: 0
+      timeout: 200000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 2
+          max-wait: -1ms
+  main:
+    allow-bean-definition-overriding: true
+    allow-circular-references: true
+    web-application-type: reactive
+  cloud:
+    nacos:
+      discovery:
+        server-addr: xx:8848
+        username: nacos
+        password: nacos
+    gateway:
+      httpclient:
+        responseTimeout: 0
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedHeaders: "*"
+            allowedMethods: "*"
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: ai-zero-coder-user
+          uri: lb://ai-zero-coder-user
+          predicates:
+            - Path=/ai-zero-coder-user/**
+          filters:
+            - StripPrefix=1
+        - id: ai-zero-coder-app
+          uri: lb://ai-zero-coder-app
+          predicates:
+            - Path=/ai-zero-coder-app/**
+          filters:
+            - StripPrefix=1
+
+# Feign 配置
+feign:
+  httpclient:
+    enabled: true
+  okhttp:
+    enabled: false
+
+logging:
+  level:
+    org.springframework.cloud.gateway: DEBUG
+    org.springframework.cloud.loadbalancer: DEBUG
+    com.alibaba.cloud.nacos.discovery: DEBUG
