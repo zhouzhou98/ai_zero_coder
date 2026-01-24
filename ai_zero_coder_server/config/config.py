@@ -29,7 +29,7 @@ mysql_creator = os.getenv("MYSQL_CREATOR", "pymysql")
 
 # llm配置
 llm_model_name = os.getenv("LLM_MODEL_NAME", "qwen-plus")
-llm_base_url = os.getenv("LLM_BASE_URL", "https://dashscope.aliyuncs.com/compatible-mode/v1")
-llm_api_key = os.getenv("LLM_API_KEY", "sk-2617b5c5443a4db39187ebdb3d89e3b0")
+llm_base_url = os.getenv("LLM_BASE_URL", "xx")
+llm_api_key = os.getenv("LLM_API_KEY", "xx")
 llm_temperature = float(os.getenv("LLM_TEMPERATURE", "0.7"))
 llm_streaming = bool(os.getenv("LLM_STREAMING", "True"))
